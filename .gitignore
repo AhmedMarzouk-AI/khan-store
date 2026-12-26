@@ -1,0 +1,4 @@
+data/raw/
+data/_products.json
+data/_details.json
+scripts/__pycache__/

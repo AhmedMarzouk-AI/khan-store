@@ -1,0 +1,510 @@
+{
+ "depts": [
+  {
+   "slug": "books",
+   "name": "Books",
+   "promise": "Fiction, ideas and reference — real titles from the Open Library catalogue",
+   "subs": [
+    "Art & Design",
+    "Biography",
+    "Business",
+    "Cooking",
+    "Fantasy",
+    "Fiction",
+    "History",
+    "Children's",
+    "Mystery & Crime",
+    "Philosophy",
+    "Poetry",
+    "Psychology",
+    "Romance",
+    "Science",
+    "Science Fiction",
+    "Self-help",
+    "Technology",
+    "Travel"
+   ]
+  },
+  {
+   "slug": "groceries",
+   "name": "Groceries",
+   "promise": "Pantry, drinks and the everyday shelf",
+   "subs": [
+    "Pantry",
+    "Biscuits & Cookies",
+    "Cereal",
+    "Tinned Food",
+    "Cheese",
+    "Chocolate",
+    "Coffee",
+    "Dried Fruit & Nuts",
+    "Frozen",
+    "Honey & Spreads",
+    "Dips",
+    "Water",
+    "Oils & Vinegar",
+    "Juice",
+    "Pasta",
+    "Rice & Grains",
+    "Snacks",
+    "Soup",
+    "Spices",
+    "Tea",
+    "Dairy"
+   ]
+  },
+  {
+   "slug": "beauty",
+   "name": "Beauty & Care",
+   "promise": "Skin, hair, fragrance and daily care",
+   "subs": [
+    "Make-up",
+    "Fragrance",
+    "Skin Care",
+    "Body Care",
+    "Deodorant",
+    "Face Care",
+    "Shampoo & Conditioner",
+    "Soap",
+    "Sun Care",
+    "Oral Care"
+   ]
+  },
+  {
+   "slug": "household",
+   "name": "Household",
+   "promise": "Cleaning, laundry and the cupboard under the sink",
+   "subs": [
+    "Air Care",
+    "Dishwashing",
+    "Paper & Tissue",
+    "Laundry",
+    "Cleaning"
+   ]
+  },
+  {
+   "slug": "baby",
+   "name": "Baby & Kids",
+   "promise": "Food, nappies and the small essentials",
+   "subs": [
+    "Baby Food",
+    "Nappies"
+   ]
+  },
+  {
+   "slug": "pets",
+   "name": "Pets",
+   "promise": "Food and treats for the ones who live with you",
+   "subs": [
+    "Cat Food",
+    "Pet Treats",
+    "Dog Food"
+   ]
+  },
+  {
+   "slug": "computers",
+   "name": "Computers",
+   "promise": "Laptops and tablets",
+   "subs": [
+    "Laptops",
+    "Tablets"
+   ]
+  },
+  {
+   "slug": "mobiles",
+   "name": "Mobiles",
+   "promise": "Phones and the accessories around them",
+   "subs": [
+    "Accessories",
+    "Smartphones"
+   ]
+  },
+  {
+   "slug": "home",
+   "name": "Home & Kitchen",
+   "promise": "Furniture, decoration and kitchen kit",
+   "subs": [
+    "Furniture",
+    "Decoration",
+    "Kitchen"
+   ]
+  },
+  {
+   "slug": "clothing",
+   "name": "Clothing",
+   "promise": "Shirts, tops and dresses",
+   "subs": [
+    "Men",
+    "Women"
+   ]
+  },
+  {
+   "slug": "shoes",
+   "name": "Shoes & Bags",
+   "promise": "Footwear and bags",
+   "subs": [
+    "Men",
+    "Bags",
+    "Women"
+   ]
+  },
+  {
+   "slug": "accessories",
+   "name": "Watches & Eyewear",
+   "promise": "Watches, jewellery and sunglasses",
+   "subs": [
+    "Watches",
+    "Sunglasses",
+    "Jewellery"
+   ]
+  },
+  {
+   "slug": "sports",
+   "name": "Sports",
+   "promise": "Training and outdoor kit",
+   "subs": [
+    "Training"
+   ]
+  },
+  {
+   "slug": "automotive",
+   "name": "Automotive",
+   "promise": "Vehicle and motorcycle kit",
+   "subs": [
+    "Motorcycle",
+    "Vehicle"
+   ]
+  }
+ ],
+ "subs": [
+  {
+   "dept": "beauty",
+   "name": "Make-up"
+  },
+  {
+   "dept": "beauty",
+   "name": "Fragrance"
+  },
+  {
+   "dept": "home",
+   "name": "Furniture"
+  },
+  {
+   "dept": "groceries",
+   "name": "Pantry"
+  },
+  {
+   "dept": "home",
+   "name": "Decoration"
+  },
+  {
+   "dept": "home",
+   "name": "Kitchen"
+  },
+  {
+   "dept": "computers",
+   "name": "Laptops"
+  },
+  {
+   "dept": "clothing",
+   "name": "Men"
+  },
+  {
+   "dept": "shoes",
+   "name": "Men"
+  },
+  {
+   "dept": "accessories",
+   "name": "Watches"
+  },
+  {
+   "dept": "mobiles",
+   "name": "Accessories"
+  },
+  {
+   "dept": "automotive",
+   "name": "Motorcycle"
+  },
+  {
+   "dept": "beauty",
+   "name": "Skin Care"
+  },
+  {
+   "dept": "mobiles",
+   "name": "Smartphones"
+  },
+  {
+   "dept": "sports",
+   "name": "Training"
+  },
+  {
+   "dept": "accessories",
+   "name": "Sunglasses"
+  },
+  {
+   "dept": "computers",
+   "name": "Tablets"
+  },
+  {
+   "dept": "clothing",
+   "name": "Women"
+  },
+  {
+   "dept": "automotive",
+   "name": "Vehicle"
+  },
+  {
+   "dept": "shoes",
+   "name": "Bags"
+  },
+  {
+   "dept": "accessories",
+   "name": "Jewellery"
+  },
+  {
+   "dept": "shoes",
+   "name": "Women"
+  },
+  {
+   "dept": "household",
+   "name": "Air Care"
+  },
+  {
+   "dept": "baby",
+   "name": "Baby Food"
+  },
+  {
+   "dept": "groceries",
+   "name": "Biscuits & Cookies"
+  },
+  {
+   "dept": "beauty",
+   "name": "Body Care"
+  },
+  {
+   "dept": "groceries",
+   "name": "Cereal"
+  },
+  {
+   "dept": "groceries",
+   "name": "Tinned Food"
+  },
+  {
+   "dept": "pets",
+   "name": "Cat Food"
+  },
+  {
+   "dept": "pets",
+   "name": "Pet Treats"
+  },
+  {
+   "dept": "groceries",
+   "name": "Cheese"
+  },
+  {
+   "dept": "groceries",
+   "name": "Chocolate"
+  },
+  {
+   "dept": "groceries",
+   "name": "Coffee"
+  },
+  {
+   "dept": "groceries",
+   "name": "Dried Fruit & Nuts"
+  },
+  {
+   "dept": "beauty",
+   "name": "Deodorant"
+  },
+  {
+   "dept": "baby",
+   "name": "Nappies"
+  },
+  {
+   "dept": "household",
+   "name": "Dishwashing"
+  },
+  {
+   "dept": "pets",
+   "name": "Dog Food"
+  },
+  {
+   "dept": "beauty",
+   "name": "Face Care"
+  },
+  {
+   "dept": "groceries",
+   "name": "Frozen"
+  },
+  {
+   "dept": "groceries",
+   "name": "Honey & Spreads"
+  },
+  {
+   "dept": "groceries",
+   "name": "Dips"
+  },
+  {
+   "dept": "household",
+   "name": "Paper & Tissue"
+  },
+  {
+   "dept": "household",
+   "name": "Laundry"
+  },
+  {
+   "dept": "groceries",
+   "name": "Water"
+  },
+  {
+   "dept": "groceries",
+   "name": "Oils & Vinegar"
+  },
+  {
+   "dept": "groceries",
+   "name": "Juice"
+  },
+  {
+   "dept": "groceries",
+   "name": "Pasta"
+  },
+  {
+   "dept": "groceries",
+   "name": "Rice & Grains"
+  },
+  {
+   "dept": "beauty",
+   "name": "Shampoo & Conditioner"
+  },
+  {
+   "dept": "groceries",
+   "name": "Snacks"
+  },
+  {
+   "dept": "beauty",
+   "name": "Soap"
+  },
+  {
+   "dept": "groceries",
+   "name": "Soup"
+  },
+  {
+   "dept": "groceries",
+   "name": "Spices"
+  },
+  {
+   "dept": "beauty",
+   "name": "Sun Care"
+  },
+  {
+   "dept": "household",
+   "name": "Cleaning"
+  },
+  {
+   "dept": "groceries",
+   "name": "Tea"
+  },
+  {
+   "dept": "beauty",
+   "name": "Oral Care"
+  },
+  {
+   "dept": "groceries",
+   "name": "Dairy"
+  },
+  {
+   "dept": "books",
+   "name": "Art & Design"
+  },
+  {
+   "dept": "books",
+   "name": "Biography"
+  },
+  {
+   "dept": "books",
+   "name": "Business"
+  },
+  {
+   "dept": "books",
+   "name": "Cooking"
+  },
+  {
+   "dept": "books",
+   "name": "Fantasy"
+  },
+  {
+   "dept": "books",
+   "name": "Fiction"
+  },
+  {
+   "dept": "books",
+   "name": "History"
+  },
+  {
+   "dept": "books",
+   "name": "Children's"
+  },
+  {
+   "dept": "books",
+   "name": "Mystery & Crime"
+  },
+  {
+   "dept": "books",
+   "name": "Philosophy"
+  },
+  {
+   "dept": "books",
+   "name": "Poetry"
+  },
+  {
+   "dept": "books",
+   "name": "Psychology"
+  },
+  {
+   "dept": "books",
+   "name": "Romance"
+  },
+  {
+   "dept": "books",
+   "name": "Science"
+  },
+  {
+   "dept": "books",
+   "name": "Science Fiction"
+  },
+  {
+   "dept": "books",
+   "name": "Self-help"
+  },
+  {
+   "dept": "books",
+   "name": "Technology"
+  },
+  {
+   "dept": "books",
+   "name": "Travel"
+  }
+ ],
+ "sources": [
+  {
+   "n": "Open Library",
+   "u": "https://openlibrary.org",
+   "l": "Public catalogue metadata (Internet Archive); covers via covers.openlibrary.org",
+   "note": "Book titles, authors, publishers, page counts and cover images are real records. Prices are indicative."
+  },
+  {
+   "n": "Open Food Facts",
+   "u": "https://world.openfoodfacts.org",
+   "l": "Database ODbL 1.0; images CC-BY-SA",
+   "note": "Product names, brands, pack sizes, ingredients, allergens, Nutri-Score and pack images are the community's real records. Prices are indicative."
+  },
+  {
+   "n": "DummyJSON",
+   "u": "https://dummyjson.com",
+   "l": "Public demo product API",
+   "note": "Electronics, fashion and home listings with the source's own prices, ratings and reviews; USD converted at 48.5 EGP/USD."
+  }
+ ],
+ "priceNote": "Where the source carries no price, the store shows an indicative EGP price so the catalogue can be browsed and filtered. Those items are marked in the admin data panel."
+}
