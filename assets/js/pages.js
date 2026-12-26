@@ -754,6 +754,8 @@ export async function helpPage() {
       ${crumbs([{ label: "Home", href: "#/" }, { label: "Help" }])}
       <h1 class="display" style="font-size:44px;margin:10px 0 18px">How this store works</h1>
       <div class="help">
+        <h3>This is a showcase</h3>
+        <p>KHAN is a demonstration build, not a shop. It will not sell anything: there are no payments, no suppliers and no staff. What it does is show a complete storefront working end to end over a real catalogue, and it says plainly where the edges are.</p>
         <h3>What is real here</h3>
         <p>Titles, brands, authors, pack sizes, ingredients, allergens, nutrition grades, page counts and every product image come from three open catalogues: Open Library, Open Food Facts and DummyJSON. Each product page links to its own source record.</p>
         <h3>What is not</h3>
