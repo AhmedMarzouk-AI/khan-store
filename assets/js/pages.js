@@ -6,6 +6,46 @@ import {
 import { card, grid, railSection, crumbs, empty, pager, stars, priceBlock, imgTag, deptCard } from "./ui.js";
 import { run, emptyFilters, SORTS, ensureIndex } from "./search.js";
 import { forYou, similar, alsoBought, rail, deptRail, ensureReco } from "./reco.js";
+import * as api from "./api.js";
+
+/* Order placement goes to the server when it is reachable, and falls back to
+   this device when it is not, so checkout never dead-ends. */
+async function place(draft) {
+  const btn = document.querySelector("#checkoutForm button[type=submit]");
+  const label = btn ? btn.textContent : "";
+  if (btn) { btn.disabled = true; btn.textContent = "Placing the order..."; }
+  try {
+    const res = await api.createOrder({
+      items: draft.items.map(it => ({ sku: it.sku, title: it.title, qty: it.qty, unit: it.unit })),
+      address: draft.address, delivery: draft.delivery,
+      shipping: draft.shipping, discount: draft.discount,
+    });
+    const mirror = { ...draft, id: res.id, at: res.at || Date.now(), status: res.status || "placed",
+                     subtotal: res.subtotal, shipping: res.shipping, discount: res.discount, total: res.total, server: true };
+    store.orders = [mirror, ...store.orders.filter(o => o.id !== mirror.id)];
+    store.save("orders");
+    store.acct = { name: draft.address.name, phone: draft.address.phone, email: draft.address.email,
+                   gov: draft.address.gov, street: draft.address.street, building: draft.address.building };
+    store.save("acct");
+    cart.clear();
+    store.coupons = []; store.save("coupons");
+    if (window.__khanStock) for (const it of draft.items) {
+      const cur = window.__khanStock.get(it.sku);
+      if (cur != null) window.__khanStock.set(it.sku, Math.max(0, cur - it.qty));
+    }
+    toast("Order " + res.id + " placed on the server");
+    location.hash = "#/order/" + res.id;
+  } catch (err) {
+    const local = placeOrder(draft);
+    store.acct = { name: draft.address.name, phone: draft.address.phone, email: draft.address.email,
+                   gov: draft.address.gov, street: draft.address.street, building: draft.address.building };
+    store.save("acct");
+    toast("Server unreachable: order kept on this device");
+    location.hash = "#/order/" + local.id;
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = label; }
+  }
+}
 
 const hrefDept = d => "#/d/" + d.slug;
 const deptBySlug = slug => state.catalog.depts.findIndex(d => d.slug === slug);
@@ -590,16 +630,14 @@ export async function checkoutPage() {
         }
         const express = fd.get("delivery") === "express";
         const ship = express ? 120 : (subtotal >= 1500 ? 0 : 60);
-        const order = placeOrder({
+        const draft = {
           items: lines.map(l => ({ sku: l.sku, title: l.p.title, qty: l.qty, unit: l.unit, img: l.p.img })),
           subtotal, shipping: ship, discount: cart.discount(), total: subtotal + ship - cart.discount(),
           address: { name: fd.get("name"), phone, email: fd.get("email"), gov: fd.get("gov"),
                      street: fd.get("street"), building: fd.get("building"), notes: fd.get("notes") },
           delivery: express ? "express" : "standard", payment: "disabled",
-        });
-        store.acct = { name: fd.get("name"), phone, email: fd.get("email"), gov: fd.get("gov"), street: fd.get("street"), building: fd.get("building") };
-        store.save("acct");
-        location.hash = "#/order/" + order.id;
+        };
+        place(draft);
       };
     },
   };
@@ -643,7 +681,20 @@ export async function orderPage(id) {
 /* ------------------------------------------------------------------ account */
 export async function accountPage() {
   await ensureReco();
-  const acct = store.acct, orders = store.orders;
+  const acct = store.acct;
+  let orders = store.orders;
+  if (acct && acct.email) {
+    try {
+      const r = await api.ordersByEmail(acct.email);
+      const server = (r.orders || []).map(o => ({
+        id: o.id, at: o.created_at, status: o.status, items: o.items, subtotal: o.subtotal,
+        shipping: o.shipping, discount: o.discount, total: o.total, address: o, delivery: o.delivery, server: true,
+      }));
+      const seen = new Set(server.map(o => o.id));
+      orders = [...server, ...store.orders.filter(o => !seen.has(o.id))];
+      store.orders = orders; store.save("orders");
+    } catch {}
+  }
   const saved = store.wish.map(bySku).filter(Boolean).slice(0, 8);
   const recent = store.views.map(bySku).filter(Boolean).slice(0, 8);
   const spent = orders.reduce((n, o) => n + o.total, 0);
@@ -725,7 +776,19 @@ export async function helpPage() {
 export async function adminPage() {
   await ensureReco();
   const rows = state.catalog.rows;
-  const orders = store.orders;
+  let orders = store.orders;
+  let serverSummary = null;
+  if (api.API_BASE && api.adminKey()) {
+    try {
+      const [r, sm] = await Promise.all([api.allOrders(), api.summary()]);
+      orders = (r.orders || []).map(o => ({
+        id: o.id, at: o.created_at, status: o.status, items: o.items, total: o.total,
+        address: o, delivery: o.delivery, server: true,
+      }));
+      serverSummary = sm;
+      store.orders = orders; store.save("orders");
+    } catch (e) { serverSummary = { error: String(e.message || e) }; }
+  }
   const revenue = orders.reduce((n, o) => n + o.total, 0);
   const itemsSold = orders.reduce((n, o) => n + o.items.reduce((m, it) => m + it.qty, 0), 0);
   const visits = Object.entries(store.visits).filter(([k]) => /^\d{4}-/.test(k));
@@ -746,6 +809,7 @@ export async function adminPage() {
       <h1 class="display" style="font-size:40px;margin-top:6px">Today at KHAN</h1></div>
       <a class="btn btn--ghost btn--sm" href="#/">Back to the store</a>
     </div>
+    ${serverBar(serverSummary)}
     <div class="kpis">
       <div class="kpi"><span>Orders</span><b>${num(orders.length)}</b><small>${money(revenue)} requested</small></div>
       <div class="kpi"><span>Average order</span><b>${orders.length ? money(revenue / orders.length) : "—"}</b><small>${num(itemsSold)} items</small></div>
@@ -836,9 +900,15 @@ export async function adminPage() {
         const field = e.target.dataset.field;
         if (!field) return;
         const v = Math.max(0, Math.round(Number(e.target.value) || 0));
+        if (field === "stock" && api.API_BASE && api.adminKey()) {
+          api.setStock(sku, v).then(() => {
+            if (window.__khanStock) window.__khanStock.set(sku, v);
+            toast(sku + ": stock set to " + v + " on the server");
+          }).catch(err => toast("Server refused: " + err.message));
+        }
         store.overrides[sku] = { ...(store.overrides[sku] || {}), [field]: v };
         store.save("overrides");
-        toast(`${sku}: ${field} set to ${v}`);
+        toast(sku + ": " + field + " set to " + v);
         draw(input.value);
       });
       tbody.addEventListener("click", e => {
@@ -848,16 +918,43 @@ export async function adminPage() {
         store.save("overrides");
         draw(input.value);
       });
+      const saveKey = root.querySelector("#saveKey");
+      if (saveKey) saveKey.onclick = () => {
+        api.setAdminKey(root.querySelector("#adminKey").value.trim());
+        toast("Key saved for this session");
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      };
       root.addEventListener("click", e => {
         const adv = e.target.closest("[data-advance]");
         if (!adv) return;
         const o = store.orders.find(x => x.id === adv.dataset.advance);
         const i = STATUS.indexOf(o.status);
-        o.status = STATUS[Math.min(STATUS.length - 1, i + 1)];
-        store.save("orders");
-        toast(`${o.id} → ${o.status}`);
-        render();
+        const next = STATUS[Math.min(STATUS.length - 1, i + 1)];
+        const again = () => window.dispatchEvent(new HashChangeEvent("hashchange"));
+        if (o.server && api.adminKey()) {
+          api.setStatus(o.id, next).then(() => { toast(o.id + " set to " + next + " on the server"); again(); })
+            .catch(err => toast("Server refused: " + err.message));
+        } else {
+          o.status = next; store.save("orders");
+          toast(o.id + " set to " + next + " on this device"); again();
+        }
       });
     },
   };
+}
+
+/* Connection strip for the admin: shows whether orders and stock are coming
+   from the Worker, and takes the admin key when one is needed. */
+function serverBar(serverSummary) {
+  const configured = !!api.API_BASE;
+  const key = configured && !!api.adminKey();
+  const state = !configured ? "is-off" : key ? "is-on" : "is-key";
+  const title = !configured ? "No server configured" : key ? "Server connected" : "Server configured, key needed";
+  const note = serverSummary && !serverSummary.error
+    ? "Orders, statuses and stock come from the Cloudflare Worker and D1 database."
+    : configured ? "Enter the admin key to read orders and write stock." : "Orders are being kept in this browser.";
+  const input = configured
+    ? '<input id="adminKey" placeholder="Admin key" value="' + esc(api.adminKey()) + '" aria-label="Admin key"><button class="btn btn--ghost btn--sm" id="saveKey">Save key</button>'
+    : "";
+  return '<div class="serverbar ' + state + '"><div><b>' + esc(title) + '</b><span>' + esc(note) + '</span></div>' + input + '</div>';
 }

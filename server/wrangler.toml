@@ -1,0 +1,11 @@
+name = "khan-store-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "khan-store"
+database_id = "PLACEHOLDER"
+
+[vars]
+ADMIN_KEY = "PLACEHOLDER"

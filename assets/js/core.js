@@ -76,7 +76,12 @@ export async function detail(sku) {
 }
 
 export function priceOf(p) { const o = store.overrides[p.sku]; return o && o.price ? o.price : p.price; }
-export function stockOf(p) { const o = store.overrides[p.sku]; return o && o.stock != null ? o.stock : p.stock; }
+export function stockOf(p) {
+  const srv = window.__khanStock && window.__khanStock.get(p.sku);
+  if (srv != null) return srv;
+  const o = store.overrides[p.sku];
+  return o && o.stock != null ? o.stock : p.stock;
+}
 
 export const cart = {
   lines() {

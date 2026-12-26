@@ -199,6 +199,13 @@ async function boot() {
   buildNav();
   wireSearch();
   await ensureReco();
+  try {
+    const api = await import("./api.js");
+    if (await api.isOnline()) {
+      window.__khanStock = await api.loadStock();
+      window.__khanOnline = true;
+    }
+  } catch { window.__khanOnline = false; }
   await render();
   ensureIndex().catch(() => {});
   updateCounts();
