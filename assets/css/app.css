@@ -531,3 +531,12 @@ ul{margin:0;padding:0;list-style:none}
 [hidden]{display:none !important}
 
 .card--book .card__media img{object-fit:contain;padding:10px}
+
+html{overflow-x:hidden}
+@media (max-width:860px){
+  .topbar__in{height:auto;padding:7px 0;align-items:center}
+  .topbar__msg{font-size:10.5px}
+  .topbar__links{gap:10px}
+  .topbar__links a[data-admin-link]{display:none}
+  .hero__art{overflow:hidden}
+}
