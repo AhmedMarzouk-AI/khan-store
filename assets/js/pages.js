@@ -73,7 +73,7 @@ export async function home() {
   const html = `
   <section class="hero"><div class="wrap hero__grid">
     <div class="hero__copy">
-      <div class="eyebrow">Egypt · delivered in 2–4 days</div>
+      <div class="eyebrow">Showcase · built over open data</div>
       <h1 class="display">Real products,<br><em>ranked honestly.</em></h1>
       <p class="hero__lede">${num(total)} products from three open catalogues, searched in the browser with BM25 and sorted by what you actually asked for. No sponsored slots, no bought placement.</p>
       <div class="hero__cta">
@@ -83,7 +83,7 @@ export async function home() {
       <div class="hero__stats">
         <div><b>${num(total)}</b><span>Products</span></div>
         <div><b>${state.catalog.depts.length}</b><span>Departments</span></div>
-        <div><b>2–4</b><span>Days to door</span></div>
+        <div><b>3</b><span>Open sources</span></div>
       </div>
     </div>
     <div class="hero__art">
@@ -95,17 +95,17 @@ export async function home() {
   </div></section>
 
   <div class="band"><div class="wrap band__in">
-    <span class="band__item">Free delivery over EGP 1,500</span>
-    <span class="band__item">30-day returns</span>
+    <span class="band__item">6,670 real products from three open catalogues</span>
+    <span class="band__item">Search and recommendations computed in the browser</span>
     <span class="band__item">Checkout is disabled: no payment is taken</span>
-    <span class="band__item">Next-day dispatch before 2pm</span>
+    <span class="band__item">A showcase: nothing is sold, nothing ships</span>
   </div></div>
 
   <div class="deals"><div class="wrap">
     <div class="deals__head">
-      <div><div class="eyebrow" style="color:rgba(255,255,255,.55)">Today only</div>
+      <div><div class="eyebrow" style="color:rgba(255,255,255,.55)">Catalogue reductions</div>
       <h2 class="sec-title">${deals.length ? "Reduced today" : "No reductions today"}</h2></div>
-      <div class="clock">Ends in <b id="cd-h">--</b>:<b id="cd-m">--</b>:<b id="cd-s">--</b></div>
+      
     </div>
     ${deals.length ? `<div class="rail">${deals.slice(0, 10).map(p => card(p)).join("")}</div>`
       : `<p class="muted">Nothing is on reduction right now. The catalogue price is the price.</p>`}
