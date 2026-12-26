@@ -7,6 +7,7 @@ import { card, grid, railSection, crumbs, empty, pager, stars, priceBlock, imgTa
 import { run, emptyFilters, SORTS, ensureIndex } from "./search.js";
 import { forYou, similar, alsoBought, rail, deptRail, ensureReco } from "./reco.js";
 
+const hrefDept = d => "#/d/" + d.slug;
 const deptBySlug = slug => state.catalog.depts.findIndex(d => d.slug === slug);
 const countByDept = () => {
   const c = new Array(state.catalog.depts.length).fill(0);
