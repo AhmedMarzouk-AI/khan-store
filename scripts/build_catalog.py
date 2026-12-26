@@ -229,7 +229,7 @@ for code, row in off.items():
     bullets.append("Price is indicative: the source carries no price")
     add("OF-" + code, title, brand, dept, sub, price, "indicative", rating, scans, "o:" + img.split("/images/products/", 1)[-1],
         (2 if was else 0) | (1 if det(code, 0, 30) == 0 else 0), float(scans),
-        det(code, 0, 60), det(code, 0, 500), desc, bullets[:5], specs[:10], [],
+        (0 if h(code) % 23 == 0 else 8 + h(code) % 64), det(code, 0, 500), desc, bullets[:5], specs[:10], [],
         {"n": "Open Food Facts", "u": "https://world.openfoodfacts.org/product/" + code, "l": "ODbL 1.0 (data), CC-BY-SA (images)"},
         " ".join([name, brand, sub, " ".join(labels), " ".join(allergens)]), [])
 
@@ -275,7 +275,7 @@ for key, doc in ol.items():
             (f"Subjects include {', '.join(subjects[:5])}." if subjects else "A catalogue record from Open Library."))
     add("OL-" + key.rsplit("/", 1)[-1], title, brand, "books", sub, price, "indicative", rating, rcount,
         "l:" + str(cover), (2 if was else 0) | (1 if doc.get("first_publish_year") and int(doc["first_publish_year"]) >= 2023 else 0),
-        float(rcount) * 3 + (doc.get("edition_count") or 1), det(key, 1, 40), det(key, 0, 600),
+        float(rcount) * 3 + (doc.get("edition_count") or 1), (0 if h(key) % 29 == 0 else 6 + h(key) % 50), det(key, 0, 600),
         desc, bullets[:5], specs[:9], [],
         {"n": "Open Library", "u": "https://openlibrary.org" + key, "l": "Public catalogue metadata; covers via covers.openlibrary.org"},
         " ".join([title, brand, sub, " ".join(subjects)]), [])

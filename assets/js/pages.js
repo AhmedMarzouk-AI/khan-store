@@ -20,7 +20,10 @@ export async function home() {
   const counts = countByDept();
   const best = rail("bestsellers"), deals = rail("deals"), fresh = rail("new"), rated = rail("top_rated");
   const personal = forYou(10);
-  const heroTiles = (best.length ? best : fresh).slice(0, 3);
+  const photoFirst = [...best, ...fresh].filter(x => ["computers","mobiles","home","accessories","clothing","shoes","sports"].includes(state.catalog.depts[x.di].slug));
+  const photoDepts = ["computers","mobiles","home","accessories","clothing","shoes","sports"];
+  const heroTiles = photoDepts.map(slug => deptRail(slug).filter(x => (x.img || "").startsWith("d:"))[0]).filter(Boolean).slice(0, 3);
+  const heroFallback = (best.length ? best : fresh).slice(0, 3);
   const lastView = store.views.map(bySku).filter(Boolean)[0];
   const because = lastView ? similar(lastView.sku, 8) : [];
   const total = state.catalog.rows.length;
@@ -43,7 +46,7 @@ export async function home() {
       </div>
     </div>
     <div class="hero__art">
-      ${heroTiles.map(p => `<a class="hero__tile" href="#/p/${encodeURIComponent(p.sku)}">
+      ${(heroTiles.length >= 3 ? heroTiles : heroFallback).map(p => `<a class="hero__tile" href="#/p/${encodeURIComponent(p.sku)}">
         ${imgTag(p, "full")}
         <span class="hero__cap"><b>${esc(p.title)}</b><span>${money(priceOf(p))}</span></span>
       </a>`).join("")}

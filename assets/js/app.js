@@ -195,6 +195,7 @@ async function boot() {
   wireChrome();
   $("#main").innerHTML = `<div class="wrap" style="padding:60px 0"><div class="bootline"></div></div>`;
   await loadCatalog();
+  window.__khanDepts = state.catalog.depts.map(d => d.slug);
   buildNav();
   wireSearch();
   await ensureReco();

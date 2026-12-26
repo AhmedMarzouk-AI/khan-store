@@ -527,3 +527,7 @@ ul{margin:0;padding:0;list-style:none}
   .kpis{grid-template-columns:1fr 1fr}
   .tablewrap{max-height:none}
 }
+
+[hidden]{display:none !important}
+
+.card--book .card__media img{object-fit:contain;padding:10px}

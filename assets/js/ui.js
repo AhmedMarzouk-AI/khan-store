@@ -31,8 +31,9 @@ export function badges(p) {
 
 export function card(p, opts = {}) {
   const saved = wish.has(p.sku);
+  const book = window.__khanDepts && window.__khanDepts[p.di] === "books";
   const href = `#/p/${encodeURIComponent(p.sku)}`;
-  return `<article class="card" data-sku="${esc(p.sku)}">
+  return `<article class="card${book ? " card--book" : ""}" data-sku="${esc(p.sku)}">
     <a class="card__media" href="${href}" aria-label="${esc(p.title)}">
       ${imgTag(p)}
       <span class="card__badges">${badges(p)}</span>
